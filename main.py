@@ -167,7 +167,15 @@ class Game(Window):
         if self.moveRight:
             dx -= 1
             dy += 1
-
+        if dx >= 2:
+            dx = 1.41
+        if dx <= -2:
+            dx = -1.41
+        if dy >= 2:
+            dy = 1.41
+        if dy <= -2:
+            dy = -1.41
+        
         target_x = (-self.player.x + self.player.y) * self.w / 2
         target_y = (self.player.x + self.player.y) * self.h / 2
 
