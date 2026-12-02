@@ -225,6 +225,15 @@ class Game(Window):
 
         self.camera.zoom = scale
 
+class Light:
+    """
+    The light handling class
+    """
+    def __init__(self, x , y, type):
+        self.x = x
+        self.y = y
+        self.type = type
+
 class Map:
     """
     The map setup handling class.
