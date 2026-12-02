@@ -125,6 +125,10 @@ class Game(Window):
         self.moveUp = False
         self.moveDown = False
 
+        self.map = Map()
+        self.map.buildLevel()
+        self.currentRoomPosition = (0, 0)
+
         self.camera = arcade.Camera2D()
 
     def on_key_press(self, key, modifiers):
@@ -222,7 +226,7 @@ class Map:
     The map setup handling class.
     """
 
-    def __init__(self, difficulty):
+    def __init__(self, difficulty=1):
         self.rooms = [
             "def", # Default room
             "ele", # Elevator room
