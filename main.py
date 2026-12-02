@@ -5,6 +5,16 @@ from arcade.texture.transforms import FlipLeftRightTransform
 
 # cSpell:ignore Roguelite
 
+ROOM_SIZE = 10
+DOOR_SIZE = 3
+DOOR_RADIUS = (DOOR_SIZE - 1) / 2
+DOORS = {
+    "xy":    {"center": (5, 9), "axis": "y", "sign": 1,  "step": (0, 1)},
+    "x-y":   {"center": (0, 5), "axis": "x", "sign": -1, "step": (-1, 0)},
+    "-xy":   {"center": (9, 5), "axis": "x", "sign": 1,  "step": (1, 0)},
+    "-x-y":  {"center": (5, 0), "axis": "y", "sign": -1, "step": (0, -1)},
+}
+
 class Game(Window):
     
 
@@ -99,7 +109,7 @@ class Game(Window):
             ]
         }
 
-        super().__init__(800, 600, "Hospital Roguelite", resizable=True)
+        super().__init__(400, 300, "Hospital Roguelite", resizable=True)
         sheet = load_spritesheet("pixilart/TileSet.png")
         self.w = 40
         self.h = 19
@@ -112,13 +122,6 @@ class Game(Window):
             "M1L": [sheet.get_texture(LBWH(200,0,120,19))]
         }
 
-        for room in self.rooms:
-            self.rooms[room].sort(key=lambda tile: (tile[1][0] + tile[1][1]) / 2, reverse=True)
-            for tile in self.rooms[room]:
-                tile[0] = (self.tiles[tile[0]][randint(0,8)])
-                if randint(0,1) == 0:
-                    tile[0] = tile[0].transform(FlipLeftRightTransform)
-
         self.player = Player()
         self.moveLeft = False
         self.moveRight = False
@@ -127,30 +130,35 @@ class Game(Window):
 
         self.map = Map()
         self.map.buildLevel()
-        self.currentRoomPosition = (0, 0)
-        self.currentRoom = "def"
+        self.currentRoomPosition = (3, 3)
 
-        self.roomSprites = {}
-        for room_type, (room_x, room_y) in self.map.levelMap:
-            if room_type not in self.rooms:
-                continue
+        self.roomTiles = {}
+        default_template = self.rooms["def"]
 
-            sprites = arcade.SpriteList()
-            for texture, (x, y) in self.rooms[room_type]:
-                x += room_x * 10
-                y += room_y * 10
-                screen_x = (-x + y) * self.w / 2
-                screen_y = (x + y) * self.h / 2
+        for room_type, position in self.map.levelMap:
+            template = self.rooms.get(room_type, default_template)
+            room_tiles = []
 
-                sprites.append(arcade.Sprite(
-                    texture,
-                    center_x=screen_x + self.w / 2,
-                    center_y=screen_y,
-                ))
+            for texture_name, (x, y) in template:
+                texture = self.tiles[texture_name][randint(0, 8)]
+                if randint(0, 1) == 0:
+                    texture = texture.transform(FlipLeftRightTransform)
+                room_tiles.append([texture, (x, y)])
 
-            self.roomSprites[(room_x, room_y)] = sprites
+            room_tiles.sort(
+                key=lambda tile: (tile[1][0] + tile[1][1]) / 2,
+                reverse=True,
+            )
+            self.roomTiles[position] = room_tiles
 
         self.camera = arcade.Camera2D()
+
+        world_x = self.currentRoomPosition[0] * ROOM_SIZE + self.player.x
+        world_y = self.currentRoomPosition[1] * ROOM_SIZE + self.player.y
+        self.camera.position = (
+            (-world_x + world_y) * self.w / 2,
+            (world_x + world_y) * self.h / 2,
+        )
 
     def on_key_press(self, key, modifiers):
         if key == arcade.key.W:
@@ -197,8 +205,15 @@ class Game(Window):
         if dy <= -2:
             dy = -1.41
         
-        target_x = (-self.player.x + self.player.y) * self.w / 2
-        target_y = (self.player.x + self.player.y) * self.h / 2
+        self.player.move(dx, dy, delta_time)
+        self._try_room_transition(dx, dy)
+
+        room_x, room_y = self.currentRoomPosition
+        world_x = room_x * ROOM_SIZE + self.player.x
+        world_y = room_y * ROOM_SIZE + self.player.y
+
+        target_x = (-world_x + world_y) * self.w / 2
+        target_y = (world_x + world_y) * self.h / 2
 
         smoothing = 1 - pow(0.001, delta_time)
         current_x, current_y = self.camera.position
@@ -207,8 +222,6 @@ class Game(Window):
             current_x + (target_x - current_x) * smoothing,
             current_y + (target_y - current_y) * smoothing,
         )
-
-        self.player.move(dx, dy, delta_time)
 
     def on_draw(self):
         self.clear()
@@ -220,61 +233,54 @@ class Game(Window):
             reverse=True,
         )
 
-        for room_type, (room_x, room_y) in rooms_to_draw:
-            if (room_x, room_y) == self.currentRoomPosition:
-                continue
-            if room_type in self.rooms:
-                for room_type, (room_x, room_y) in rooms_to_draw:
-                    position = (room_x, room_y)
-                    if position != self.currentRoomPosition and position in self.roomSprites:
-                        self.roomSprites[position].draw(pixelated=True)
-
-                self.roomSprites[self.currentRoomPosition].draw(pixelated=True)
-
-        for room_type, (room_x, room_y) in rooms_to_draw:
+        for _, (room_x, room_y) in rooms_to_draw:
             position = (room_x, room_y)
-            if position != self.currentRoomPosition and position in self.roomSprites:
-                self.roomSprites[position].draw(pixelated=True)
+            self.draw_room(
+                position,
+                room_x * ROOM_SIZE,
+                room_y * ROOM_SIZE,
+            )
 
-        self.roomSprites[self.currentRoomPosition].draw(pixelated=True)
+        room_x, room_y = self.currentRoomPosition
+        world_x = room_x * ROOM_SIZE + self.player.x
+        world_y = room_y * ROOM_SIZE + self.player.y
 
-        screenX = (-self.player.x + self.player.y) * self.w / 2
-        screenY = (self.player.x + self.player.y) * self.h / 2
+        screen_x = (-world_x + world_y) * self.w / 2
+        screen_y = (world_x + world_y) * self.h / 2
 
         draw_texture_rect(
             self.player.texture,
-            XYWH(
-                screenX,
-                screenY - self.h / 2,
-                24,
-                33,
-            ),
-            pixelated=True
+            XYWH(screen_x, screen_y - self.h / 2, 24, 33),
+            pixelated=True,
+        )
+
+        draw_texture_rect(
+            self.player.texture,
+            XYWH(screen_x, screen_y - self.h / 2, 24, 33),
+            pixelated=True,
         )
 
     def on_resize(self, width, height):
         super().on_resize(width, height)
-
         self.camera.match_window()
+        self.camera.zoom = min(width / 400, height / 300)
 
-        scale = min(
-            width / 800,
-            height / 600,
-        )
-
-        self.camera.zoom = scale
-
-    def draw_room(self, room_type, offset_x, offset_y):
+    def draw_room(self, room_position, offset_x, offset_y):
         camera_x, camera_y = self.camera.position
 
-        for tile, (x, y) in self.rooms[room_type]:
+        for tile, (x, y) in self.roomTiles[room_position]:
             x += offset_x
             y += offset_y
 
             screenX = (-x + y) * self.w / 2
             screenY = (x + y) * self.h / 2
 
-            if abs(screenX + self.w / 2 - camera_x) > self.width / (2 * self.camera.zoom) + self.w / 2 or abs(screenY - camera_y) > self.height / (2 * self.camera.zoom) + self.h / 2:
+            if (
+                abs(screenX + self.w / 2 - camera_x)
+                > self.width / (2 * self.camera.zoom) + self.w / 2 + self.w
+                or abs(screenY - camera_y)
+                > self.height / (2 * self.camera.zoom) + self.h / 2 + self.h
+            ):
                 continue
 
             draw_texture_rect(
@@ -282,6 +288,54 @@ class Game(Window):
                 XYWH(screenX, screenY - self.h / 2, self.w, self.h),
                 pixelated=True,
             )
+
+    def _room_exists(self, position):
+        return any(
+            room_position == position
+            for _, room_position in self.map.levelMap
+        )
+
+    def _try_room_transition(self, dx, dy):
+        player = self.player
+        room_x, room_y = self.currentRoomPosition
+
+        for door in DOORS.values():
+            center_x, center_y = door["center"]
+
+            if (
+                abs(player.x - center_x) > DOOR_RADIUS
+                or abs(player.y - center_y) > DOOR_RADIUS
+            ):
+                continue
+
+            axis = door["axis"]
+            sign = door["sign"]
+
+            if axis == "x":
+                crossed_edge = (
+                    player.x >= ROOM_SIZE if sign > 0 else player.x <= 0.5
+                )
+                moving_through = dx * sign > 0
+            else:
+                crossed_edge = (
+                    player.y >= ROOM_SIZE if sign > 0 else player.y <= 0.5
+                )
+                moving_through = dy * sign > 0
+
+            if not crossed_edge or not moving_through:
+                continue
+
+            step_x, step_y = door["step"]
+            destination = (room_x + step_x, room_y + step_y)
+
+            if not self._room_exists(destination):
+                return
+
+            self.currentRoomPosition = destination
+
+            entry_position = 0 if sign > 0 else ROOM_SIZE
+            setattr(player, axis, entry_position)
+            return
 
 class Map:
     """
@@ -338,8 +392,8 @@ class Player:
         self.texture = load_texture("pixilart/tempPlayer.png")
 
     def move(self, dx, dy, delta_time):
-        self.x = max(0.5, min(10.0, self.x + dx * self.speed * delta_time))
-        self.y = max(0.5, min(10.0, self.y + dy * self.speed * delta_time))
+        self.x = max(0.5, min(10, self.x + dx * self.speed * delta_time))
+        self.y = max(0.5, min(10, self.y + dy * self.speed * delta_time))
 
 
 
