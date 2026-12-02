@@ -128,6 +128,27 @@ class Game(Window):
         self.map = Map()
         self.map.buildLevel()
         self.currentRoomPosition = (0, 0)
+        self.currentRoom = "def"
+
+        self.roomSprites = {}
+        for room_type, (room_x, room_y) in self.map.levelMap:
+            if room_type not in self.rooms:
+                continue
+
+            sprites = arcade.SpriteList()
+            for texture, (x, y) in self.rooms[room_type]:
+                x += room_x * 10
+                y += room_y * 10
+                screen_x = (-x + y) * self.w / 2
+                screen_y = (x + y) * self.h / 2
+
+                sprites.append(arcade.Sprite(
+                    texture,
+                    center_x=screen_x + self.w / 2,
+                    center_y=screen_y,
+                ))
+
+            self.roomSprites[(room_x, room_y)] = sprites
 
         self.camera = arcade.Camera2D()
 
@@ -193,15 +214,29 @@ class Game(Window):
         self.clear()
         self.camera.use()
 
-        for tile, (x, y) in self.rooms["def"]:
-            screenX = (-x + y) * self.w / 2
-            screenY = (x + y) * self.h / 2
+        rooms_to_draw = sorted(
+            self.map.levelMap,
+            key=lambda room: room[1][0] + room[1][1],
+            reverse=True,
+        )
 
-            draw_texture_rect(
-                tile,
-                XYWH(screenX, screenY - self.h / 2, self.w, self.h),
-                pixelated=True
-            )
+        for room_type, (room_x, room_y) in rooms_to_draw:
+            if (room_x, room_y) == self.currentRoomPosition:
+                continue
+            if room_type in self.rooms:
+                for room_type, (room_x, room_y) in rooms_to_draw:
+                    position = (room_x, room_y)
+                    if position != self.currentRoomPosition and position in self.roomSprites:
+                        self.roomSprites[position].draw(pixelated=True)
+
+                self.roomSprites[self.currentRoomPosition].draw(pixelated=True)
+
+        for room_type, (room_x, room_y) in rooms_to_draw:
+            position = (room_x, room_y)
+            if position != self.currentRoomPosition and position in self.roomSprites:
+                self.roomSprites[position].draw(pixelated=True)
+
+        self.roomSprites[self.currentRoomPosition].draw(pixelated=True)
 
         screenX = (-self.player.x + self.player.y) * self.w / 2
         screenY = (self.player.x + self.player.y) * self.h / 2
@@ -228,6 +263,25 @@ class Game(Window):
         )
 
         self.camera.zoom = scale
+
+    def draw_room(self, room_type, offset_x, offset_y):
+        camera_x, camera_y = self.camera.position
+
+        for tile, (x, y) in self.rooms[room_type]:
+            x += offset_x
+            y += offset_y
+
+            screenX = (-x + y) * self.w / 2
+            screenY = (x + y) * self.h / 2
+
+            if abs(screenX + self.w / 2 - camera_x) > self.width / (2 * self.camera.zoom) + self.w / 2 or abs(screenY - camera_y) > self.height / (2 * self.camera.zoom) + self.h / 2:
+                continue
+
+            draw_texture_rect(
+                tile,
+                XYWH(screenX, screenY - self.h / 2, self.w, self.h),
+                pixelated=True,
+            )
 
 class Map:
     """
@@ -265,7 +319,7 @@ class Map:
         ]
 
         self.levelMap[randint(0,47)][0] = "key"
-        for room in self.buildLevel:
+        for room in self.levelMap:
             if room[0] == False:
                 if random() < 0.5:
                     room[0] = "def"
