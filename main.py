@@ -66,12 +66,12 @@ class Game(Window):
 
         self.objects = {
             "def": [
-                                                                                        ["M1D", (9,9)],
+                                                                                        ["M1D", (9,9)],["M1L", (9,9)],
                                                                                 ["M1D", (9,8)], ["M1L", (8,9)],
                                                                         ["M1D", (9,7)], [False, (8,8)], ["M1L", (7,9)],
                                                                 ["M1D", (9,6)], [False, (8,7)], [False, (7,8)], ["M1L", (6,9)],
-                                                        ["M1D", (9,5)], [False, (8,6)], [False, (7,7)], [False, (6,8)], ["M1L", (5,9)],
-                                                ["M1D", (9,4)], [False, (8,5)], [False, (7,6)], [False, (6,7)], [False, (5,8)], ["M1L", (4,9)],
+                                                        [False, (9,5)], [False, (8,6)], [False, (7,7)], [False, (6,8)], [False, (5,9)],
+                                                [False, (9,4)], [False, (8,5)], [False, (7,6)], [False, (6,7)], [False, (5,8)], [False, (4,9)],
                                         ["M1D", (9,3)], [False, (8,4)], [False, (7,5)], [False, (6,6)], [False, (5,7)], [False, (4,8)], ["M1L", (3,9)],
                                 ["M1D", (9,2)], [False, (8,3)], [False, (7,4)], [False, (6,5)], [False, (5,6)], [False, (4,7)], [False, (3,8)], ["M1L", (2,9)],
                         ["M1D", (9,1)], [False, (8,2)], [False, (7,3)], [False, (6,4)], [False, (5,5)], [False, (4,6)], [False, (3,7)], [False, (2,8)], ["M1L", (1,9)],
@@ -114,12 +114,16 @@ class Game(Window):
         self.w = 40
         self.h = 19
         self.tiles = {
+            "width": 40,
+            "height": 19,
             "ft1": [sheet.get_texture(LBWH(80, 0, 40, 19)),sheet.get_texture(LBWH(80, self.h*1, 40, 19)),sheet.get_texture(LBWH(80, self.h*2, 40, 19)), sheet.get_texture(LBWH(80, self.h*3, 40, 19)), sheet.get_texture(LBWH(80, self.h*4, 40, 19)),sheet.get_texture(LBWH(80, self.h*5, 40, 19)),sheet.get_texture(LBWH(80, self.h*6, 40, 19)), sheet.get_texture(LBWH(80, self.h*7, 40, 19)), sheet.get_texture(LBWH(80, self.h*8, 40, 19))],
             "ft2": [sheet.get_texture(LBWH(0, 0, 40, 19)),sheet.get_texture(LBWH(40, self.h*1, 40, 19)),sheet.get_texture(LBWH(40, self.h*2, 40, 19)), sheet.get_texture(LBWH(40, self.h*3, 40, 19)), sheet.get_texture(LBWH(40, self.h*4, 40, 19)),sheet.get_texture(LBWH(40, self.h*5, 40, 19)),sheet.get_texture(LBWH(40, self.h*6, 40, 19)), sheet.get_texture(LBWH(40, self.h*7, 40, 19)), sheet.get_texture(LBWH(40, self.h*8, 40, 19))]
         }
-        self.objects = {
-            "M1D": [sheet.get_texture(LBWH(200,0,120,19))],
-            "M1L": [sheet.get_texture(LBWH(200,0,120,19))]
+        self.objects_textures = {
+            "width": 20,
+            "height": 57,
+            "M1D": [sheet.get_texture(LBWH(220,0,20,57)),sheet.get_texture(LBWH(220,57,20,57)),sheet.get_texture(LBWH(220,114,20,57))],
+            "M1L": [sheet.get_texture(LBWH(200,0,20,57)),sheet.get_texture(LBWH(200,57,20,57)),sheet.get_texture(LBWH(200,114,20,57))]
         }
 
         self.player = Player()
@@ -134,16 +138,30 @@ class Game(Window):
 
         self.roomTiles = {}
         default_template = self.rooms["def"]
+        default_Obj = self.objects["def"]
 
         for room_type, position in self.map.levelMap:
             template = self.rooms.get(room_type, default_template)
+            templateObj = self.objects.get(room_type, default_Obj)
             room_tiles = []
 
             for texture_name, (x, y) in template:
                 texture = self.tiles[texture_name][randint(0, 8)]
                 if randint(0, 1) == 0:
                     texture = texture.transform(FlipLeftRightTransform)
-                room_tiles.append([texture, (x, y)])
+                w = 40
+                h = 19
+                room_tiles.append([texture, (x, y), (w, h)])
+
+            for object_name, (x, y) in templateObj:
+                if object_name == False:
+                    break
+                texture = self.objects_textures[object_name][randint(0,2)]
+                w = 20
+                h = 57
+                y += 2
+                x += 2
+                room_tiles.append([texture, (x, y), (w, h)])
 
             room_tiles.sort(
                 key=lambda tile: (tile[1][0] + tile[1][1]) / 2,
@@ -254,12 +272,6 @@ class Game(Window):
             pixelated=True,
         )
 
-        draw_texture_rect(
-            self.player.texture,
-            XYWH(screen_x, screen_y - self.h / 2, 24, 33),
-            pixelated=True,
-        )
-
     def on_resize(self, width, height):
         super().on_resize(width, height)
         self.camera.match_window()
@@ -268,7 +280,7 @@ class Game(Window):
     def draw_room(self, room_position, offset_x, offset_y):
         camera_x, camera_y = self.camera.position
 
-        for tile, (x, y) in self.roomTiles[room_position]:
+        for tile, (x, y), (w, h) in self.roomTiles[room_position]:
             x += offset_x
             y += offset_y
 
@@ -285,7 +297,7 @@ class Game(Window):
 
             draw_texture_rect(
                 tile,
-                XYWH(screenX, screenY - self.h / 2, self.w, self.h),
+                XYWH(screenX, screenY - self.h / 2, w, h),
                 pixelated=True,
             )
 
