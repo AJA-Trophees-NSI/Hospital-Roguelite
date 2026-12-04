@@ -47,7 +47,7 @@ class Game(Window):
             },
             "waiting": {
                 "FloorTile": "ft2",
-                "WallTile": "w1",
+                "WallTile": "w2",
                 "Objects":[
                                                                                         [False, (9,9)],
                                                                                 [False, (9,8)], [False, (8,9)],
@@ -72,12 +72,12 @@ class Game(Window):
             },
             "key": {
                 "FloorTile": "ft2",
-                "WallTile": "w1",
+                "WallTile": "w5",
                 "Objects":[]
             },
             "ele": {
                 "FloorTile": "ft2",
-                "WallTile": "w1",
+                "WallTile": "w3",
                 "Objects":[]
             }
         }
@@ -102,8 +102,39 @@ class Game(Window):
             "w1l": {
                 "width": 20,
                 "height": 57,
-                "texture": [sheet.get_texture(LBWH(200,0,20,57)),sheet.get_texture(LBWH(200,57,20,57)),sheet.get_texture(LBWH(200,114,20,57))]
-            }
+                "texture": [sheet.get_texture(LBWH(200,0,20,57)),sheet.get_texture(LBWH(200,57,20,57)),sheet.get_texture(LBWH(200,114,20,57))]},
+            "w2d": {
+                "width": 20,
+                "height": 57,
+                "texture": [sheet.get_texture(LBWH(260,0,20,57)),sheet.get_texture(LBWH(260,57,20,57)),sheet.get_texture(LBWH(260,114,20,57))]},
+            "w2l": {
+                "width": 20,
+                "height": 57,
+                "texture": [sheet.get_texture(LBWH(240,0,20,57)),sheet.get_texture(LBWH(240,57,20,57)),sheet.get_texture(LBWH(240,114,20,57))]},
+            "w3d": {
+                "width": 20,
+                "height": 57,
+                "texture": [sheet.get_texture(LBWH(300,0,20,57)),sheet.get_texture(LBWH(300,57,20,57)),sheet.get_texture(LBWH(300,114,20,57))]},
+            "w3l": {
+                "width": 20,
+                "height": 57,
+                "texture": [sheet.get_texture(LBWH(280,0,20,57)),sheet.get_texture(LBWH(280,57,20,57)),sheet.get_texture(LBWH(280,114,20,57))]},
+            "w4d": {
+                "width": 20,
+                "height": 57,
+                "texture": [sheet.get_texture(LBWH(340,0,20,57)),sheet.get_texture(LBWH(340,57,20,57)),sheet.get_texture(LBWH(340,114,20,57))]},
+            "w4l": {
+                "width": 20,
+                "height": 57,
+                "texture": [sheet.get_texture(LBWH(320,0,20,57)),sheet.get_texture(LBWH(320,57,20,57)),sheet.get_texture(LBWH(320,114,20,57))]},
+            "w5d": {
+                "width": 20,
+                "height": 57,
+                "texture": [sheet.get_texture(LBWH(380,0,20,57)),sheet.get_texture(LBWH(380,57,20,57)),sheet.get_texture(LBWH(380,114,20,57))]},
+            "w5l": {
+                "width": 20,
+                "height": 57,
+                "texture": [sheet.get_texture(LBWH(360,0,20,57)),sheet.get_texture(LBWH(360,57,20,57)),sheet.get_texture(LBWH(360,114,20,57))]},
         }
 
         self.player = Player()
