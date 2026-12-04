@@ -66,16 +66,16 @@ class Game(Window):
 
         self.objects = {
             "def": [
-                                                                                        ["M1D", (9,9)],["M1L", (9,9)],
-                                                                                ["M1D", (9,8)], ["M1L", (8,9)],
-                                                                        ["M1D", (9,7)], [False, (8,8)], ["M1L", (7,9)],
-                                                                ["M1D", (9,6)], [False, (8,7)], [False, (7,8)], ["M1L", (6,9)],
-                                                        [False, (9,5)], [False, (8,6)], [False, (7,7)], [False, (6,8)], [False, (5,9)],
-                                                [False, (9,4)], [False, (8,5)], [False, (7,6)], [False, (6,7)], [False, (5,8)], [False, (4,9)],
-                                        ["M1D", (9,3)], [False, (8,4)], [False, (7,5)], [False, (6,6)], [False, (5,7)], [False, (4,8)], ["M1L", (3,9)],
-                                ["M1D", (9,2)], [False, (8,3)], [False, (7,4)], [False, (6,5)], [False, (5,6)], [False, (4,7)], [False, (3,8)], ["M1L", (2,9)],
-                        ["M1D", (9,1)], [False, (8,2)], [False, (7,3)], [False, (6,4)], [False, (5,5)], [False, (4,6)], [False, (3,7)], [False, (2,8)], ["M1L", (1,9)],
-                ["M1D", (9,0)], [False, (8,1)], [False, (7,2)], [False, (6,3)], [False, (5,4)], [False, (4,5)], [False, (3,6)], [False, (2,7)], [False, (1,8)], ["M1L", (0,9)],
+                                                                                        ["M1D", (9.5,9)],["M1L", (9,9.5)],
+                                                                                ["M1D", (9.5,8)], ["M1L", (8,9.5)],
+                                                                        ["M1D", (9.5,7)], [False, (8,8)], ["M1L", (7,9.5)],
+                                                                ["M1D", (9.5,6)], [False, (8,7)], [False, (7,8)], ["M1L", (6,9.5)],
+                                                        [False, (9.5,5)], [False, (8,6)], [False, (7,7)], [False, (6,8)], [False, (5,9.5)],
+                                                [False, (9.5,4)], [False, (8,5)], [False, (7,6)], [False, (6,7)], [False, (5,8)], [False, (4,9.5)],
+                                        ["M1D", (9.5,3)], [False, (8,4)], [False, (7,5)], [False, (6,6)], [False, (5,7)], [False, (4,8)], ["M1L", (3,9.5)],
+                                ["M1D", (9.5,2)], [False, (8,3)], [False, (7,4)], [False, (6,5)], [False, (5,6)], [False, (4,7)], [False, (3,8)], ["M1L", (2,9.5)],
+                        ["M1D", (9.5,1)], [False, (8,2)], [False, (7,3)], [False, (6,4)], [False, (5,5)], [False, (4,6)], [False, (3,7)], [False, (2,8)], ["M1L", (1,9.5)],
+                ["M1D", (9.5,0)], [False, (8,1)], [False, (7,2)], [False, (6,3)], [False, (5,4)], [False, (4,5)], [False, (3,6)], [False, (2,7)], [False, (1,8)], ["M1L", (0,9.5)],
                         [False, (8,0)], [False, (7,1)], [False, (6,2)], [False, (5,3)], [False, (4,4)], [False, (3,5)], [False, (2,6)], [False, (1,7)], [False, (0,8)],
                                 [False, (7,0)], [False, (6,1)], [False, (5,2)], [False, (4,3)], [False, (3,4)], [False, (2,5)], [False, (1,6)], [False, (0,7)],
                                         [False, (6,0)], [False, (5,1)], [False, (4,2)], [False, (3,3)], [False, (2,4)], [False, (1,5)], [False, (0,6)],
@@ -155,12 +155,12 @@ class Game(Window):
 
             for object_name, (x, y) in templateObj:
                 if object_name == False:
-                    break
+                    continue
                 texture = self.objects_textures[object_name][randint(0,2)]
                 w = 20
                 h = 57
-                y += 2
-                x += 2
+                y += 1.25
+                x += 1.25
                 room_tiles.append([texture, (x, y), (w, h)])
 
             room_tiles.sort(
@@ -289,9 +289,9 @@ class Game(Window):
 
             if (
                 abs(screenX + self.w / 2 - camera_x)
-                > self.width / (2 * self.camera.zoom) + self.w / 2 + self.w
+                > self.width / (2 * self.camera.zoom) + w / 2 + w
                 or abs(screenY - camera_y)
-                > self.height / (2 * self.camera.zoom) + self.h / 2 + self.h
+                > self.height / (2 * self.camera.zoom) + h / 2 + h
             ):
                 continue
 
