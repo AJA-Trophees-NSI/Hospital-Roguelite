@@ -22,7 +22,7 @@ class Game(Window):
         self.rooms = {
             "def": {
                 "FloorTile": "ft1",
-                "WallTile": "wt1",
+                "WallTile": "w1",
                 "Objects": [
                                                                                         [False, (9,9)],
                                                                                 [False, (9,8)], [False, (8,9)],
@@ -47,7 +47,7 @@ class Game(Window):
             },
             "waiting": {
                 "FloorTile": "ft2",
-                "WallTile": "wt1",
+                "WallTile": "w1",
                 "Objects":[
                                                                                         [False, (9,9)],
                                                                                 [False, (9,8)], [False, (8,9)],
@@ -72,12 +72,12 @@ class Game(Window):
             },
             "key": {
                 "FloorTile": "ft2",
-                "WallTile": "wt1",
+                "WallTile": "w1",
                 "Objects":[]
             },
             "ele": {
                 "FloorTile": "ft2",
-                "WallTile": "wt1",
+                "WallTile": "w1",
                 "Objects":[]
             }
         }
@@ -95,11 +95,11 @@ class Game(Window):
                 "width": 40,
                 "height": 19,
                 "texture": [sheet.get_texture(LBWH(0, 0, 40, 19)),sheet.get_texture(LBWH(40, self.h*1, 40, 19)),sheet.get_texture(LBWH(40, self.h*2, 40, 19)), sheet.get_texture(LBWH(40, self.h*3, 40, 19)), sheet.get_texture(LBWH(40, self.h*4, 40, 19)),sheet.get_texture(LBWH(40, self.h*5, 40, 19)),sheet.get_texture(LBWH(40, self.h*6, 40, 19)), sheet.get_texture(LBWH(40, self.h*7, 40, 19)), sheet.get_texture(LBWH(40, self.h*8, 40, 19))]},
-            "wd1": {
+            "w1d": {
                 "width": 20,
                 "height": 57,
                 "texture": [sheet.get_texture(LBWH(220,0,20,57)),sheet.get_texture(LBWH(220,57,20,57)),sheet.get_texture(LBWH(220,114,20,57))]},
-            "wl1": {
+            "w1l": {
                 "width": 20,
                 "height": 57,
                 "texture": [sheet.get_texture(LBWH(200,0,20,57)),sheet.get_texture(LBWH(200,57,20,57)),sheet.get_texture(LBWH(200,114,20,57))]
@@ -120,7 +120,6 @@ class Game(Window):
         default_template = self.rooms["def"]
 
         for room_type, position in self.map.levelMap:
-            # template = self.rooms.get(room_type, default_template)
             room_tiles = []
 
             for i in range(10): # FLOOR TEXTURE
@@ -136,8 +135,17 @@ class Game(Window):
             #     h = self.tiles[texture_name]["height"]
             #     room_tiles.append([texture, (x, y), (w, h)])
 
-            for i in range(10): # WALL TEXTURE
-                pass
+            for k in range(2): # WALL TEXTURE
+                for l in range(10):
+                    if k == 0:
+                        x = 9.5
+                        y = l
+                        texture = self.tiles[self.rooms[room_type]["WallTile"]+"d"]["texture"][randint(0, 2)]
+                    else:
+                        y = 9.5
+                        x = l
+                        texture = self.tiles[self.rooms[room_type]["WallTile"]+"l"]["texture"][randint(0, 2)]
+                    room_tiles.append([texture, (x+1.25, y+1.25), (20, 57)])
 
             room_tiles.sort(
                 key=lambda tile: (tile[1][0] + tile[1][1]) / 2,
