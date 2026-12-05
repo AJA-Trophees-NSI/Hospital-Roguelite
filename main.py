@@ -83,58 +83,58 @@ class Game(Window):
         }
 
         super().__init__(400, 300, "Hospital Roguelite", resizable=True)
-        sheet = load_spritesheet("pixilart/TileSet.png")
+        sheet = load_spritesheet("pixilart/SpriteSheetV1.02.png")
         self.w = 40
         self.h = 19
         self.tiles = {
             "ft1": {
                 "width": 40,
                 "height": 19,
-                "texture": [sheet.get_texture(LBWH(80, 0, 40, 19)),sheet.get_texture(LBWH(80, self.h*1, 40, 19)),sheet.get_texture(LBWH(80, self.h*2, 40, 19)), sheet.get_texture(LBWH(80, self.h*3, 40, 19)), sheet.get_texture(LBWH(80, self.h*4, 40, 19)),sheet.get_texture(LBWH(80, self.h*5, 40, 19)),sheet.get_texture(LBWH(80, self.h*6, 40, 19)), sheet.get_texture(LBWH(80, self.h*7, 40, 19)), sheet.get_texture(LBWH(80, self.h*8, 40, 19))]},
+                "texture": [sheet.get_texture(LBWH(80, 0, 40, 19)),sheet.get_texture(LBWH(80, self.h*1, 40, 19)),sheet.get_texture(LBWH(80, self.h*2, 40, 19)), sheet.get_texture(LBWH(80, self.h*3, 40, 19)), sheet.get_texture(LBWH(80, self.h*4, 40, 19)),sheet.get_texture(LBWH(80, self.h*5, 40, 19)),sheet.get_texture(LBWH(80, self.h*6, 40, 19)), sheet.get_texture(LBWH(80, self.h*7, 40, 19)), sheet.get_texture(LBWH(80, self.h*8, 40, 19)), sheet.get_texture(LBWH(80, self.h*9, 40, 19))]},
             "ft2": {
                 "width": 40,
                 "height": 19,
-                "texture": [sheet.get_texture(LBWH(0, 0, 40, 19)),sheet.get_texture(LBWH(40, self.h*1, 40, 19)),sheet.get_texture(LBWH(40, self.h*2, 40, 19)), sheet.get_texture(LBWH(40, self.h*3, 40, 19)), sheet.get_texture(LBWH(40, self.h*4, 40, 19)),sheet.get_texture(LBWH(40, self.h*5, 40, 19)),sheet.get_texture(LBWH(40, self.h*6, 40, 19)), sheet.get_texture(LBWH(40, self.h*7, 40, 19)), sheet.get_texture(LBWH(40, self.h*8, 40, 19))]},
+                "texture": [sheet.get_texture(LBWH(0, 0, 40, 19)),sheet.get_texture(LBWH(40, self.h*1, 40, 19)),sheet.get_texture(LBWH(40, self.h*2, 40, 19)), sheet.get_texture(LBWH(40, self.h*3, 40, 19)), sheet.get_texture(LBWH(40, self.h*4, 40, 19)),sheet.get_texture(LBWH(40, self.h*5, 40, 19)),sheet.get_texture(LBWH(40, self.h*6, 40, 19)), sheet.get_texture(LBWH(40, self.h*7, 40, 19)), sheet.get_texture(LBWH(40, self.h*8, 40, 19)), sheet.get_texture(LBWH(40, self.h*9, 40, 19))]},
             "w1d": {
                 "width": 20,
-                "height": 57,
-                "texture": [sheet.get_texture(LBWH(220,0,20,57)),sheet.get_texture(LBWH(220,57,20,57)),sheet.get_texture(LBWH(220,114,20,57))]},
+                "height": 95,
+                "texture": [sheet.get_texture(LBWH(220,0,20,95)),sheet.get_texture(LBWH(220,95,20,95))]},
             "w1l": {
                 "width": 20,
-                "height": 57,
-                "texture": [sheet.get_texture(LBWH(200,0,20,57)),sheet.get_texture(LBWH(200,57,20,57)),sheet.get_texture(LBWH(200,114,20,57))]},
+                "height": 95,
+                "texture": [sheet.get_texture(LBWH(200,0,20,95)),sheet.get_texture(LBWH(200,95,20,95))]},
             "w2d": {
                 "width": 20,
-                "height": 57,
-                "texture": [sheet.get_texture(LBWH(260,0,20,57)),sheet.get_texture(LBWH(260,57,20,57)),sheet.get_texture(LBWH(260,114,20,57))]},
+                "height": 95,
+                "texture": [sheet.get_texture(LBWH(260,0,20,95)),sheet.get_texture(LBWH(260,95,20,95))]},
             "w2l": {
                 "width": 20,
-                "height": 57,
-                "texture": [sheet.get_texture(LBWH(240,0,20,57)),sheet.get_texture(LBWH(240,57,20,57)),sheet.get_texture(LBWH(240,114,20,57))]},
+                "height": 95,
+                "texture": [sheet.get_texture(LBWH(240,0,20,95)),sheet.get_texture(LBWH(240,95,20,95))]},
             "w3d": {
                 "width": 20,
-                "height": 57,
-                "texture": [sheet.get_texture(LBWH(300,0,20,57)),sheet.get_texture(LBWH(300,57,20,57)),sheet.get_texture(LBWH(300,114,20,57))]},
+                "height": 95,
+                "texture": [sheet.get_texture(LBWH(300,0,20,95)),sheet.get_texture(LBWH(300,95,20,95))]},
             "w3l": {
                 "width": 20,
-                "height": 57,
-                "texture": [sheet.get_texture(LBWH(280,0,20,57)),sheet.get_texture(LBWH(280,57,20,57)),sheet.get_texture(LBWH(280,114,20,57))]},
+                "height": 95,
+                "texture": [sheet.get_texture(LBWH(280,0,20,95)),sheet.get_texture(LBWH(280,95,20,95))]},
             "w4d": {
                 "width": 20,
-                "height": 57,
-                "texture": [sheet.get_texture(LBWH(340,0,20,57)),sheet.get_texture(LBWH(340,57,20,57)),sheet.get_texture(LBWH(340,114,20,57))]},
+                "height": 95,
+                "texture": [sheet.get_texture(LBWH(340,0,20,95)),sheet.get_texture(LBWH(340,95,20,95))]},
             "w4l": {
                 "width": 20,
-                "height": 57,
-                "texture": [sheet.get_texture(LBWH(320,0,20,57)),sheet.get_texture(LBWH(320,57,20,57)),sheet.get_texture(LBWH(320,114,20,57))]},
+                "height": 95,
+                "texture": [sheet.get_texture(LBWH(320,0,20,95)),sheet.get_texture(LBWH(320,95,20,95))]},
             "w5d": {
                 "width": 20,
-                "height": 57,
-                "texture": [sheet.get_texture(LBWH(380,0,20,57)),sheet.get_texture(LBWH(380,57,20,57)),sheet.get_texture(LBWH(380,114,20,57))]},
+                "height": 95,
+                "texture": [sheet.get_texture(LBWH(380,0,20,95)),sheet.get_texture(LBWH(380,95,20,95))]},
             "w5l": {
                 "width": 20,
-                "height": 57,
-                "texture": [sheet.get_texture(LBWH(360,0,20,57)),sheet.get_texture(LBWH(360,57,20,57)),sheet.get_texture(LBWH(360,114,20,57))]},
+                "height": 95,
+                "texture": [sheet.get_texture(LBWH(360,0,20,95)),sheet.get_texture(LBWH(360,95,20,95))]},
         }
 
         self.player = Player()
@@ -154,7 +154,7 @@ class Game(Window):
 
             for i in range(ROOM_SIZE): # FLOOR TEXTURE
                 for j in range(ROOM_SIZE):
-                    texture = self.tiles[self.rooms[room_type]["FloorTile"]]["texture"][randint(0, 8)]
+                    texture = self.tiles[self.rooms[room_type]["FloorTile"]]["texture"][randint(0, 9)]
                     if randint(0, 1) == 0:
                         texture = texture.transform(FlipLeftRightTransform)
                     room_tiles.append([texture, (i, j), (40, 19)])
@@ -170,13 +170,13 @@ class Game(Window):
                     if k == 0:
                         x = 19.5
                         y = l
-                        texture = self.tiles[self.rooms[room_type]["WallTile"]+"d"]["texture"][randint(0, 2)]
+                        texture = self.tiles[self.rooms[room_type]["WallTile"]+"d"]["texture"][randint(0, 1)]
                     else:
                         y = 19.5
                         x = l
-                        texture = self.tiles[self.rooms[room_type]["WallTile"]+"l"]["texture"][randint(0, 2)]
+                        texture = self.tiles[self.rooms[room_type]["WallTile"]+"l"]["texture"][randint(0, 1)]
                     if l != 9 and l != 10:
-                        room_tiles.append([texture, (x+1.25, y+1.25), (20, 57)])
+                        room_tiles.append([texture, (x+2.25, y+2.25), (20, 95)])
 
             room_tiles.sort(
                 key=lambda tile: (tile[1][0] + tile[1][1]) / 2,
