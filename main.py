@@ -5,14 +5,14 @@ from arcade.texture.transforms import FlipLeftRightTransform
 
 # cSpell:ignore Roguelite
 
-ROOM_SIZE = 10
+ROOM_SIZE = 20
 DOOR_SIZE = 3
 DOOR_RADIUS = (DOOR_SIZE - 1) / 2
 DOORS = {
-    "xy":    {"center": (5, 9), "axis": "y", "sign": 1,  "step": (0, 1)},
-    "x-y":   {"center": (0, 5), "axis": "x", "sign": -1, "step": (-1, 0)},
-    "-xy":   {"center": (9, 5), "axis": "x", "sign": 1,  "step": (1, 0)},
-    "-x-y":  {"center": (5, 0), "axis": "y", "sign": -1, "step": (0, -1)},
+    "xy":    {"center": (10, 19), "axis": "y", "sign": 1,  "step": (0, 1)},
+    "x-y":   {"center": (0, 10), "axis": "x", "sign": -1, "step": (-1, 0)},
+    "-xy":   {"center": (19, 10), "axis": "x", "sign": 1,  "step": (1, 0)},
+    "-x-y":  {"center": (10, 0), "axis": "y", "sign": -1, "step": (0, -1)},
 }
 
 class Game(Window):
@@ -148,13 +148,12 @@ class Game(Window):
         self.currentRoomPosition = (3, 3)
 
         self.roomTiles = {}
-        default_template = self.rooms["def"]
 
         for room_type, position in self.map.levelMap:
             room_tiles = []
 
-            for i in range(10): # FLOOR TEXTURE
-                for j in range(10):
+            for i in range(ROOM_SIZE): # FLOOR TEXTURE
+                for j in range(ROOM_SIZE):
                     texture = self.tiles[self.rooms[room_type]["FloorTile"]]["texture"][randint(0, 8)]
                     if randint(0, 1) == 0:
                         texture = texture.transform(FlipLeftRightTransform)
@@ -167,16 +166,17 @@ class Game(Window):
             #     room_tiles.append([texture, (x, y), (w, h)])
 
             for k in range(2): # WALL TEXTURE
-                for l in range(10):
+                for l in range(ROOM_SIZE):
                     if k == 0:
-                        x = 9.5
+                        x = 19.5
                         y = l
                         texture = self.tiles[self.rooms[room_type]["WallTile"]+"d"]["texture"][randint(0, 2)]
                     else:
-                        y = 9.5
+                        y = 19.5
                         x = l
                         texture = self.tiles[self.rooms[room_type]["WallTile"]+"l"]["texture"][randint(0, 2)]
-                    room_tiles.append([texture, (x+1.25, y+1.25), (20, 57)])
+                    if l != 9 and l != 10:
+                        room_tiles.append([texture, (x+1.25, y+1.25), (20, 57)])
 
             room_tiles.sort(
                 key=lambda tile: (tile[1][0] + tile[1][1]) / 2,
@@ -260,8 +260,20 @@ class Game(Window):
         self.clear()
         self.camera.use()
 
+        player_x = (
+            self.currentRoomPosition[0] * ROOM_SIZE + self.player.x
+        )
+        player_y = (
+            self.currentRoomPosition[1] * ROOM_SIZE + self.player.y
+        )
         rooms_to_draw = sorted(
             self.map.levelMap,
+            key=lambda room: (
+                (room[1][0] * ROOM_SIZE + ROOM_SIZE / 2 - player_x) ** 2
+                + (room[1][1] * ROOM_SIZE + ROOM_SIZE / 2 - player_y) ** 2
+            ),
+        )[:6]
+        rooms_to_draw.sort(
             key=lambda room: room[1][0] + room[1][1],
             reverse=True,
         )
@@ -419,8 +431,8 @@ class Player:
         self.texture = load_texture("pixilart/tempPlayer.png")
 
     def move(self, dx, dy, delta_time):
-        self.x = max(0.5, min(10, self.x + dx * self.speed * delta_time))
-        self.y = max(0.5, min(10, self.y + dy * self.speed * delta_time))
+        self.x = max(0.5, min(ROOM_SIZE, self.x + dx * self.speed * delta_time))
+        self.y = max(0.5, min(ROOM_SIZE, self.y + dy * self.speed * delta_time))
 
 
 
