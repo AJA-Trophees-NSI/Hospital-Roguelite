@@ -24,51 +24,31 @@ class Game(Window):
                 "FloorTile": "ft1",
                 "WallTile": "w1",
                 "Objects": [
-                                                                                        [False, (9,9)],
-                                                                                [False, (9,8)], [False, (8,9)],
-                                                                        [False, (9,7)], [False, (8,8)], [False, (7,9)],
-                                                                [False, (9,6)], [False, (8,7)], [False, (7,8)], [False, (6,9)],
-                                                        [False, (9,5)], [False, (8,6)], [False, (7,7)], [False, (6,8)], [False, (5,9)],
-                                                [False, (9,4)], [False, (8,5)], [False, (7,6)], [False, (6,7)], [False, (5,8)], [False, (4,9)],
-                                        [False, (9,3)], [False, (8,4)], [False, (7,5)], [False, (6,6)], [False, (5,7)], [False, (4,8)], [False, (3,9)],
-                                [False, (9,2)], [False, (8,3)], [False, (7,4)], [False, (6,5)], [False, (5,6)], [False, (4,7)], [False, (3,8)], [False, (2,9)],
-                        [False, (9,1)], [False, (8,2)], [False, (7,3)], [False, (6,4)], [False, (5,5)], [False, (4,6)], [False, (3,7)], [False, (2,8)], [False, (1,9)],
-                [False, (9,0)], [False, (8,1)], [False, (7,2)], [False, (6,3)], [False, (5,4)], [False, (4,5)], [False, (3,6)], [False, (2,7)], [False, (1,8)], [False, (0,9)],
-                        [False, (8,0)], [False, (7,1)], [False, (6,2)], [False, (5,3)], [False, (4,4)], [False, (3,5)], [False, (2,6)], [False, (1,7)], [False, (0,8)],
-                                [False, (7,0)], [False, (6,1)], [False, (5,2)], [False, (4,3)], [False, (3,4)], [False, (2,5)], [False, (1,6)], [False, (0,7)],
-                                        [False, (6,0)], [False, (5,1)], [False, (4,2)], [False, (3,3)], [False, (2,4)], [False, (1,5)], [False, (0,6)],
-                                                [False, (5,0)], [False, (4,1)], [False, (3,2)], [False, (2,3)], [False, (1,4)], [False, (0,5)],
-                                                        [False, (4,0)], [False, (3,1)], [False, (2,2)], [False, (1,3)], [False, (0,4)],
-                                                                [False, (3,0)], [False, (2,1)], [False, (1,2)], [False, (0,3)],
-                                                                        [False, (2,0)], [False, (1,1)], [False, (0,2)],
-                                                                                [False, (1,0)], [False, (0,1)],
-                                                                                        [False, (0,0)]
+                #                                                                         [False, (9,9)],
+                #                                                                 [False, (9,8)], ["obj", (8,9)],
+                #                                                         [False, (9,7)], [False, (8,8)], [False, (7,9)],
+                #                                                 [False, (9,6)], [False, (8,7)], [False, (7,8)], [False, (6,9)],
+                #                                         [False, (9,5)], [False, (8,6)], [False, (7,7)], [False, (6,8)], [False, (5,9)],
+                #                                 [False, (9,4)], [False, (8,5)], ["obj", (7,6)], [False, (6,7)], [False, (5,8)], [False, (4,9)],
+                #                         [False, (9,3)], [False, (8,4)], [False, (7,5)], [False, (6,6)], [False, (5,7)], [False, (4,8)], [False, (3,9)],
+                #                 [False, (9,2)], [False, (8,3)], [False, (7,4)], [False, (6,5)], [False, (5,6)], [False, (4,7)], [False, (3,8)], [False, (2,9)],
+                #         [False, (9,1)], [False, (8,2)], [False, (7,3)], [False, (6,4)], [False, (5,5)], [False, (4,6)], [False, (3,7)], [False, (2,8)], [False, (1,9)],
+                # [False, (9,0)], [False, (8,1)], [False, (7,2)], [False, (6,3)], [False, (5,4)], [False, (4,5)], [False, (3,6)], [False, (2,7)], [False, (1,8)], [False, (0,9)],
+                #         [False, (8,0)], [False, (7,1)], [False, (6,2)], [False, (5,3)], [False, (4,4)], [False, (3,5)], [False, (2,6)], [False, (1,7)], [False, (0,8)],
+                #                 [False, (7,0)], [False, (6,1)], [False, (5,2)], [False, (4,3)], [False, (3,4)], [False, (2,5)], [False, (1,6)], [False, (0,7)],
+                #                         [False, (6,0)], [False, (5,1)], [False, (4,2)], [False, (3,3)], [False, (2,4)], [False, (1,5)], [False, (0,6)],
+                #                                 [False, (5,0)], [False, (4,1)], [False, (3,2)], [False, (2,3)], [False, (1,4)], [False, (0,5)],
+                #                                         [False, (4,0)], [False, (3,1)], [False, (2,2)], [False, (1,3)], [False, (0,4)],
+                #                                                 [False, (3,0)], [False, (2,1)], [False, (1,2)], [False, (0,3)],
+                #                                                         [False, (2,0)], [False, (1,1)], [False, (0,2)],
+                #                                                                 [False, (1,0)], [False, (0,1)],
+                #                                                                         [False, (0,0)]
                 ]
             },
             "waiting": {
                 "FloorTile": "ft2",
                 "WallTile": "w2",
-                "Objects":[
-                                                                                        [False, (9,9)],
-                                                                                [False, (9,8)], [False, (8,9)],
-                                                                        [False, (9,7)], [False, (8,8)], [False, (7,9)],
-                                                                [False, (9,6)], [False, (8,7)], [False, (7,8)], [False, (6,9)],
-                                                        [False, (9,5)], [False, (8,6)], [False, (7,7)], [False, (6,8)], [False, (5,9)],
-                                                [False, (9,4)], [False, (8,5)], [False, (7,6)], [False, (6,7)], [False, (5,8)], [False, (4,9)],
-                                        [False, (9,3)], [False, (8,4)], [False, (7,5)], [False, (6,6)], [False, (5,7)], [False, (4,8)], [False, (3,9)],
-                                [False, (9,2)], [False, (8,3)], [False, (7,4)], [False, (6,5)], [False, (5,6)], [False, (4,7)], [False, (3,8)], [False, (2,9)],
-                        [False, (9,1)], [False, (8,2)], [False, (7,3)], [False, (6,4)], [False, (5,5)], [False, (4,6)], [False, (3,7)], [False, (2,8)], [False, (1,9)],
-                [False, (9,0)], [False, (8,1)], [False, (7,2)], [False, (6,3)], [False, (5,4)], [False, (4,5)], [False, (3,6)], [False, (2,7)], [False, (1,8)], [False, (0,9)],
-                        [False, (8,0)], [False, (7,1)], [False, (6,2)], [False, (5,3)], [False, (4,4)], [False, (3,5)], [False, (2,6)], [False, (1,7)], [False, (0,8)],
-                                [False, (7,0)], [False, (6,1)], [False, (5,2)], [False, (4,3)], [False, (3,4)], [False, (2,5)], [False, (1,6)], [False, (0,7)],
-                                        [False, (6,0)], [False, (5,1)], [False, (4,2)], [False, (3,3)], [False, (2,4)], [False, (1,5)], [False, (0,6)],
-                                                [False, (5,0)], [False, (4,1)], [False, (3,2)], [False, (2,3)], [False, (1,4)], [False, (0,5)],
-                                                        [False, (4,0)], [False, (3,1)], [False, (2,2)], [False, (1,3)], [False, (0,4)],
-                                                                [False, (3,0)], [False, (2,1)], [False, (1,2)], [False, (0,3)],
-                                                                        [False, (2,0)], [False, (1,1)], [False, (0,2)],
-                                                                                [False, (1,0)], [False, (0,1)],
-                                                                                        [False, (0,0)]
-                ]
+                "Objects":[["obj", (9,9)],["obj", (8,9)]]
             },
             "key": {
                 "FloorTile": "ft2",
@@ -85,16 +65,16 @@ class Game(Window):
         super().__init__(400, 300, "Hospital Roguelite", resizable=True)
         sheet = load_spritesheet("pixilart/SpriteSheetV1.02.png")
         self.w = 40
-        self.h = 19
+        self.h = 20
         self.tiles = {
             "ft1": {
                 "width": 40,
                 "height": 19,
-                "texture": [sheet.get_texture(LBWH(80, 0, 40, 19)),sheet.get_texture(LBWH(80, self.h*1, 40, 19)),sheet.get_texture(LBWH(80, self.h*2, 40, 19)), sheet.get_texture(LBWH(80, self.h*3, 40, 19)), sheet.get_texture(LBWH(80, self.h*4, 40, 19)),sheet.get_texture(LBWH(80, self.h*5, 40, 19)),sheet.get_texture(LBWH(80, self.h*6, 40, 19)), sheet.get_texture(LBWH(80, self.h*7, 40, 19)), sheet.get_texture(LBWH(80, self.h*8, 40, 19)), sheet.get_texture(LBWH(80, self.h*9, 40, 19))]},
+                "texture": [sheet.get_texture(LBWH(80, 0, 40, 19)),sheet.get_texture(LBWH(80, 19, 40, 19)),sheet.get_texture(LBWH(80, 19*2, 40, 19)), sheet.get_texture(LBWH(80, 19*3, 40, 19)), sheet.get_texture(LBWH(80, 19*4, 40, 19)),sheet.get_texture(LBWH(80, 19*5, 40, 19)),sheet.get_texture(LBWH(80, 19*6, 40, 19)), sheet.get_texture(LBWH(80, 19*7, 40, 19)), sheet.get_texture(LBWH(80, 19*8, 40, 19)), sheet.get_texture(LBWH(80, 19*9, 40, 19))]},
             "ft2": {
                 "width": 40,
                 "height": 19,
-                "texture": [sheet.get_texture(LBWH(0, 0, 40, 19)),sheet.get_texture(LBWH(40, self.h*1, 40, 19)),sheet.get_texture(LBWH(40, self.h*2, 40, 19)), sheet.get_texture(LBWH(40, self.h*3, 40, 19)), sheet.get_texture(LBWH(40, self.h*4, 40, 19)),sheet.get_texture(LBWH(40, self.h*5, 40, 19)),sheet.get_texture(LBWH(40, self.h*6, 40, 19)), sheet.get_texture(LBWH(40, self.h*7, 40, 19)), sheet.get_texture(LBWH(40, self.h*8, 40, 19)), sheet.get_texture(LBWH(40, self.h*9, 40, 19))]},
+                "texture": [sheet.get_texture(LBWH(0, 0, 40, 19)),sheet.get_texture(LBWH(40, 19, 40, 19)),sheet.get_texture(LBWH(40, 19*2, 40, 19)), sheet.get_texture(LBWH(40, 19*3, 40, 19)), sheet.get_texture(LBWH(40, 19*4, 40, 19)),sheet.get_texture(LBWH(40, 19*5, 40, 19)),sheet.get_texture(LBWH(40, 19*6, 40, 19)), sheet.get_texture(LBWH(40, 19*7, 40, 19)), sheet.get_texture(LBWH(40, 19*8, 40, 19)), sheet.get_texture(LBWH(40, 19*9, 40, 19))]},
             "w1d": {
                 "width": 20,
                 "height": 95,
@@ -135,6 +115,10 @@ class Game(Window):
                 "width": 20,
                 "height": 95,
                 "texture": [sheet.get_texture(LBWH(360,0,20,95)),sheet.get_texture(LBWH(360,95,20,95))]},
+            "obj": {
+                "width": 40,
+                "height": 29,
+                "texture": sheet.get_texture(LBWH(600,0,40,29))}
         }
 
         self.player = Player()
@@ -159,11 +143,11 @@ class Game(Window):
                         texture = texture.transform(FlipLeftRightTransform)
                     room_tiles.append([texture, (i, j), (40, 19)])
 
-            # for texture_name, (x, y) in self.rooms[room_type]["Objects"]: # OBJECTS TEXTURE
-            #     texture = self.tiles[texture_name]["texture"][randint(0, 8)]
-            #     w = self.tiles[texture_name]["width"]
-            #     h = self.tiles[texture_name]["height"]
-            #     room_tiles.append([texture, (x, y), (w, h)])
+            for texture_name, (x, y) in self.rooms[room_type]["Objects"]: # OBJECTS TEXTURE
+                texture = self.tiles[texture_name]["texture"]
+                w = self.tiles[texture_name]["width"]
+                h = self.tiles[texture_name]["height"]
+                room_tiles.append([texture, (x, y), (w, h)])
 
             for k in range(2): # WALL TEXTURE
                 for l in range(ROOM_SIZE):
@@ -176,7 +160,7 @@ class Game(Window):
                         x = l
                         texture = self.tiles[self.rooms[room_type]["WallTile"]+"l"]["texture"][randint(0, 1)]
                     if l != 9 and l != 10:
-                        room_tiles.append([texture, (x+2.25, y+2.25), (20, 95)])
+                        room_tiles.append([texture, (x+2, y+2), (20, 95)])
 
             room_tiles.sort(
                 key=lambda tile: (tile[1][0] + tile[1][1]) / 2,
@@ -246,7 +230,7 @@ class Game(Window):
         world_y = room_y * ROOM_SIZE + self.player.y
 
         target_x = (-world_x + world_y) * self.w / 2
-        target_y = (world_x + world_y) * self.h / 2
+        target_y = (world_x + world_y) * 10
 
         smoothing = 1 - pow(0.001, delta_time)
         current_x, current_y = self.camera.position
@@ -324,7 +308,7 @@ class Game(Window):
 
             draw_texture_rect(
                 tile,
-                XYWH(screenX, screenY - self.h / 2, w, h),
+                XYWH(screenX, screenY - self.h / 2, w+0.01, h+0.01),
                 pixelated=True,
             )
 
