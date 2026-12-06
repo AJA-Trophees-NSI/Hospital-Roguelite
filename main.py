@@ -63,7 +63,7 @@ class Game(Window):
         }
 
         super().__init__(400, 300, "Hospital Roguelite", resizable=True)
-        sheet = load_spritesheet("pixilart/SpriteSheetV1.02.png")
+        sheet = load_spritesheet("pixilart/SpriteSheetV1.03.png")
         self.w = 40
         self.h = 20
         self.tiles = {
@@ -160,7 +160,7 @@ class Game(Window):
                         x = l
                         texture = self.tiles[self.rooms[room_type]["WallTile"]+"l"]["texture"][randint(0, 1)]
                     if l != 9 and l != 10:
-                        room_tiles.append([texture, (x+2, y+2), (20, 95)])
+                        room_tiles.append([texture, (x+2.15, y+2.15), (20, 95)])
 
             room_tiles.sort(
                 key=lambda tile: (tile[1][0] + tile[1][1]) / 2,
