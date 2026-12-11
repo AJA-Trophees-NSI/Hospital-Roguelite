@@ -1,7 +1,8 @@
-from random import randint, random
 from arcade import *
+import arcade
+from random import randint, random
 
-
+# cSpell:ignore Roguelite
 
 ROOM_SIZE = 20
 DOOR_SIZE = 3
@@ -74,3 +75,25 @@ class Player:
     def move(self, dx, dy, delta_time):
         self.x = max(0.5, min(ROOM_SIZE, self.x + dx * self.speed * delta_time))
         self.y = max(0.5, min(ROOM_SIZE, self.y + dy * self.speed * delta_time))
+
+    @staticmethod
+    def on_key_press(self, key, modifiers):
+        if key == arcade.key.W:
+            self.moveUp = True
+        elif key == arcade.key.S:
+            self.moveDown = True
+        elif key == arcade.key.A:
+            self.moveLeft = True
+        elif key == arcade.key.D:
+            self.moveRight = True
+
+    @staticmethod
+    def on_key_release(self, key, modifiers):
+        if key == arcade.key.W:
+            self.moveUp = False
+        elif key == arcade.key.S:
+            self.moveDown = False
+        elif key == arcade.key.A:
+            self.moveLeft = False
+        elif key == arcade.key.D:
+            self.moveRight = False

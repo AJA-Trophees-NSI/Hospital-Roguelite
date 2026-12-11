@@ -183,24 +183,10 @@ class Game(Window):
         )
 
     def on_key_press(self, key, modifiers):
-        if key == arcade.key.W:
-            self.moveUp = True
-        elif key == arcade.key.S:
-            self.moveDown = True
-        elif key == arcade.key.A:
-            self.moveLeft = True
-        elif key == arcade.key.D:
-            self.moveRight = True
+        Player.on_key_press(self, key, modifiers)
 
     def on_key_release(self, key, modifiers):
-        if key == arcade.key.W:
-            self.moveUp = False
-        elif key == arcade.key.S:
-            self.moveDown = False
-        elif key == arcade.key.A:
-            self.moveLeft = False
-        elif key == arcade.key.D:
-            self.moveRight = False
+        Player.on_key_release(self, key, modifiers)
 
     def on_update(self, delta_time):
         dx = 0
