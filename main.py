@@ -3,7 +3,7 @@ import arcade
 from random import randint, random
 from arcade.texture.transforms import FlipLeftRightTransform
 
-from Classes import Map, Player
+from Classes import Map, Player, Enemy
 from Rendering import Rendering
 
 # cSpell:ignore Roguelite
@@ -132,6 +132,9 @@ class Game(Window):
         self.moveUp = False
         self.moveDown = False
 
+        self.Enemies = []
+        self.Enemies.append(Enemy())
+
         self.map = Map()
         self.map.buildLevel()
         self.currentRoomPosition = (3, 3)
@@ -230,6 +233,13 @@ class Game(Window):
             current_x + (target_x - current_x) * smoothing,
             current_y + (target_y - current_y) * smoothing,
         )
+
+
+        # Enemies
+        # for enemy in self.Enemies:
+        #     dx = 1
+        #     dy = 1
+        #     enemy.move(dx, dy, delta_time)
 
     def _room_exists(self, position):
         return any(

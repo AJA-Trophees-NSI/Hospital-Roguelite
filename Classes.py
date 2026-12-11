@@ -67,8 +67,8 @@ class Player:
     """
 
     def __init__(self):
-        self.x = 5
-        self.y = 5
+        self.x = 10
+        self.y = 10
         self.speed = 3.0
         self.texture = load_texture("pixilart/mcFront.png")
 
@@ -105,5 +105,12 @@ class Enemy:
     The enemy handling class.
     """
 
-    def __init__(self):
-        pass
+    def __init__(self, x=15, y=10):
+        self.x = x
+        self.y = y
+        self.speed = 3.0
+        self.texture = load_texture("pixilart/tempEnemy.png")
+
+    def move(self, dx, dy, delta_time):
+        self.x = max(0.5, min(ROOM_SIZE, self.x + dx * self.speed * delta_time))
+        self.y = max(0.5, min(ROOM_SIZE, self.y + dy * self.speed * delta_time))
