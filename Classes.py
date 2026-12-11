@@ -70,7 +70,7 @@ class Player:
         self.x = 5
         self.y = 5
         self.speed = 3.0
-        self.texture = load_texture("pixilart/tempPlayer.png")
+        self.texture = load_texture("pixilart/mcFront.png")
 
     def move(self, dx, dy, delta_time):
         self.x = max(0.5, min(ROOM_SIZE, self.x + dx * self.speed * delta_time))
@@ -97,3 +97,13 @@ class Player:
             self.moveLeft = False
         elif key == arcade.key.D:
             self.moveRight = False
+
+
+
+class Enemy:
+    """
+    The enemy handling class.
+    """
+
+    def __init__(self):
+        pass

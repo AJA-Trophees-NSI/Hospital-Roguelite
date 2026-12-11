@@ -57,7 +57,7 @@ class Rendering():
 
         draw_texture_rect(
             self.player.texture,
-            XYWH(screen_x, screen_y - self.h / 2, 24, 33),
+            XYWH(screen_x, screen_y - self.h / 2, 20, 39),
             pixelated=True,
         )
 
