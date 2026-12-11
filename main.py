@@ -71,6 +71,8 @@ class Game(Window):
         sheet = load_spritesheet("pixilart/SpriteSheetV1.03.png")
         self.w = 40
         self.h = 20
+        self.batch_walls = {}
+        self.batch_floors = [[arcade.SpriteList() for x in range(7)] for y in range(7)]
         self.tiles = {
             "ft1": {
                 "width": 40,
@@ -144,12 +146,18 @@ class Game(Window):
         for room_type, position in self.map.levelMap:
             room_tiles = []
 
-            for i in range(ROOM_SIZE): # FLOOR TEXTURE
-                for j in range(ROOM_SIZE):
+            for x in range(ROOM_SIZE): # FLOOR TEXTURE
+                for y in range(ROOM_SIZE):
                     texture = self.tiles[self.rooms[room_type]["FloorTile"]]["texture"][randint(0, 9)]
                     if randint(0, 1) == 0:
                         texture = texture.transform(FlipLeftRightTransform)
-                    room_tiles.append([texture, (i, j), (40, 19)])
+                    sprite = arcade.Sprite(
+                        texture,
+                        scale = 1.01,
+                        center_x = ((x+position[0]*20)-(y+position[1]*20))*20, 
+                        center_y = ((x+position[0]*20)+(y+position[1]*20))*10
+                        )
+                    self.batch_floors[position[0]][position[1]].append(sprite)
 
             for texture_name, (x, y) in self.rooms[room_type]["Objects"]: # OBJECTS TEXTURE
                 texture = self.tiles[texture_name]["texture"]

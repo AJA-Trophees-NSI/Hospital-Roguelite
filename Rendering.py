@@ -38,6 +38,9 @@ class Rendering():
             key=lambda room: room[1][0] + room[1][1],
             reverse=True,
         )
+        for rows in self.batch_floors:
+            for batch in rows:
+                batch.draw(pixelated = True)
 
         for _, (room_x, room_y) in rooms_to_draw:
             position = (room_x, room_y)
