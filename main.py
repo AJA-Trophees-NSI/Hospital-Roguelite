@@ -54,6 +54,7 @@ class Game(Window):
         self.batch_walls = [[arcade.SpriteList() for x in range(7)] for y in range(7)]
         self.batch_floors = [[arcade.SpriteList() for x in range(7)] for y in range(7)]
         self.batch_objects = [[arcade.SpriteList() for x in range(7)] for y in range(7)]
+        self.rooms_visited = [[0 for x in range(7)] for y in range(7)]
         self.tiles = {
             "ft1": {
                 "width": 40,
@@ -121,6 +122,7 @@ class Game(Window):
         self.map = Map()
         self.map.buildLevel()
         self.currentRoomPosition = (3, 3)
+        self.rooms_visited[3][3] = 1
 
         for room_type, position in self.map.levelMap:
 
@@ -292,6 +294,7 @@ class Game(Window):
             self.batch_objects[room_y][room_x].remove(self.player_sprite)
             self.batch_objects[destination[1]][destination[0]].append(self.player_sprite)
             self.currentRoomPosition = destination
+            self.rooms_visited[destination[1]][destination[0]]=1
 
             entry_position = 0 if sign > 0 else ROOM_SIZE
             setattr(player, axis, entry_position)

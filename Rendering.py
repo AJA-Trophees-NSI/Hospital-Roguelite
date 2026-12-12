@@ -20,6 +20,15 @@ class Rendering():
     def on_draw(self):
         self.clear()
         self.camera.use()
+        print(self.currentRoomPosition[1],self.currentRoomPosition[0])
+        if (self.currentRoomPosition[1])<6 and self.rooms_visited[self.currentRoomPosition[1]+1][self.currentRoomPosition[0]] == 1:
+            Rendering.draw_room(self, self.currentRoomPosition[1]+1,self.currentRoomPosition[0])
+        if (self.currentRoomPosition[0])<6 and self.rooms_visited[self.currentRoomPosition[1]][self.currentRoomPosition[0]+1] == 1:
+            Rendering.draw_room(self, self.currentRoomPosition[1],self.currentRoomPosition[0]+1)
+        if (self.currentRoomPosition[1])>0 and self.rooms_visited[self.currentRoomPosition[1]-1][self.currentRoomPosition[0]] == 1:
+            Rendering.draw_room(self, self.currentRoomPosition[1]-1,self.currentRoomPosition[0])
+        if (self.currentRoomPosition[0])>0 and self.rooms_visited[self.currentRoomPosition[1]][self.currentRoomPosition[0]-1] == 1:
+            Rendering.draw_room(self, self.currentRoomPosition[1],self.currentRoomPosition[0]-1)
         Rendering.draw_main(self,self.currentRoomPosition[1],self.currentRoomPosition[0])
 
     def draw_room(self,x,y):
