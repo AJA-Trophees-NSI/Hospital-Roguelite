@@ -28,27 +28,7 @@ class Game(Window):
             "def": {
                 "FloorTile": "ft1",
                 "WallTile": "w1",
-                "Objects": [
-                #                                                                         [False, (9,9)],
-                #                                                                 [False, (9,8)], ["obj", (8,9)],
-                #                                                         [False, (9,7)], [False, (8,8)], [False, (7,9)],
-                #                                                 [False, (9,6)], [False, (8,7)], [False, (7,8)], [False, (6,9)],
-                #                                         [False, (9,5)], [False, (8,6)], [False, (7,7)], [False, (6,8)], [False, (5,9)],
-                #                                 [False, (9,4)], [False, (8,5)], ["obj", (7,6)], [False, (6,7)], [False, (5,8)], [False, (4,9)],
-                #                         [False, (9,3)], [False, (8,4)], [False, (7,5)], [False, (6,6)], [False, (5,7)], [False, (4,8)], [False, (3,9)],
-                #                 [False, (9,2)], [False, (8,3)], [False, (7,4)], [False, (6,5)], [False, (5,6)], [False, (4,7)], [False, (3,8)], [False, (2,9)],
-                #         [False, (9,1)], [False, (8,2)], [False, (7,3)], [False, (6,4)], [False, (5,5)], [False, (4,6)], [False, (3,7)], [False, (2,8)], [False, (1,9)],
-                # [False, (9,0)], [False, (8,1)], [False, (7,2)], [False, (6,3)], [False, (5,4)], [False, (4,5)], [False, (3,6)], [False, (2,7)], [False, (1,8)], [False, (0,9)],
-                #         [False, (8,0)], [False, (7,1)], [False, (6,2)], [False, (5,3)], [False, (4,4)], [False, (3,5)], [False, (2,6)], [False, (1,7)], [False, (0,8)],
-                #                 [False, (7,0)], [False, (6,1)], [False, (5,2)], [False, (4,3)], [False, (3,4)], [False, (2,5)], [False, (1,6)], [False, (0,7)],
-                #                         [False, (6,0)], [False, (5,1)], [False, (4,2)], [False, (3,3)], [False, (2,4)], [False, (1,5)], [False, (0,6)],
-                #                                 [False, (5,0)], [False, (4,1)], [False, (3,2)], [False, (2,3)], [False, (1,4)], [False, (0,5)],
-                #                                         [False, (4,0)], [False, (3,1)], [False, (2,2)], [False, (1,3)], [False, (0,4)],
-                #                                                 [False, (3,0)], [False, (2,1)], [False, (1,2)], [False, (0,3)],
-                #                                                         [False, (2,0)], [False, (1,1)], [False, (0,2)],
-                #                                                                 [False, (1,0)], [False, (0,1)],
-                #                                                                         [False, (0,0)]
-                ]
+                "Objects":[]
             },
             "waiting": {
                 "FloorTile": "ft2",
@@ -73,6 +53,7 @@ class Game(Window):
         self.h = 20
         self.batch_walls = [[arcade.SpriteList() for x in range(7)] for y in range(7)]
         self.batch_floors = [[arcade.SpriteList() for x in range(7)] for y in range(7)]
+        self.batch_objects = [[arcade.SpriteList() for x in range(7)] for y in range(7)]
         self.tiles = {
             "ft1": {
                 "width": 40,
@@ -141,10 +122,7 @@ class Game(Window):
         self.map.buildLevel()
         self.currentRoomPosition = (3, 3)
 
-        self.roomTiles = {}
-
         for room_type, position in self.map.levelMap:
-            room_tiles = []
 
             for x in range(ROOM_SIZE): # FLOOR TEXTURE
                 for y in range(ROOM_SIZE):
@@ -163,7 +141,13 @@ class Game(Window):
                 texture = self.tiles[texture_name]["texture"]
                 w = self.tiles[texture_name]["width"]
                 h = self.tiles[texture_name]["height"]
-                room_tiles.append([texture, (x, y), (w, h)])
+                sprite = arcade.Sprite(
+                    texture,
+                    scale = 1.01,
+                    center_x= ((x+position[0]*20)-(y+position[1]*20))*20,
+                    center_y= ((x+position[0]*20)+(y+position[1]*20))*10
+                )
+                self.batch_objects[position[1]][position[0]].append(sprite)
 
             for k in range(2): # WALL TEXTURE
                 for l in range(ROOM_SIZE):
@@ -184,14 +168,7 @@ class Game(Window):
                         )
                         self.batch_walls[position[1]][position[0]].append(sprite)
 
-            room_tiles.sort(
-                key=lambda tile: (tile[1][0] + tile[1][1]) / 2,
-                reverse=True,
-            )
-            self.roomTiles[position] = room_tiles
-
         self.camera = arcade.Camera2D()
-
         world_x = self.currentRoomPosition[0] * ROOM_SIZE + self.player.x
         world_y = self.currentRoomPosition[1] * ROOM_SIZE + self.player.y
         self.camera.position = (

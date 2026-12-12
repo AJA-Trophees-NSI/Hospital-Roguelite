@@ -36,7 +36,12 @@ class Rendering():
         for rows in self.batch_floors:
             for batch in rows:
                 batch.draw(pixelated = True)
+                
         self.batch_walls[self.currentRoomPosition[0]][self.currentRoomPosition[1]].draw(pixelated = True)
+
+        for rows in self.batch_objects:
+            for batch in rows:
+                batch.draw(pixelated = True)
 
         room_x, room_y = self.currentRoomPosition
         world_x = room_x * ROOM_SIZE + self.player.x
