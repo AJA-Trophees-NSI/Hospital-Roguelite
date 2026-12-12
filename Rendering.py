@@ -20,41 +20,16 @@ class Rendering():
     def on_draw(self):
         self.clear()
         self.camera.use()
+        Rendering.draw_main(self,self.currentRoomPosition[1],self.currentRoomPosition[0])
 
-        player_x = (self.currentRoomPosition[0] * ROOM_SIZE + self.player.x)
-        player_y = (self.currentRoomPosition[1] * ROOM_SIZE + self.player.y)
+    def draw_room(self,x,y):
+        self.batch_floors[x][y].draw(pixelated = True)
+        self.batch_objects[x][y].draw(pixelated = True)
 
-        rooms_to_draw = sorted(
-            self.map.levelMap,
-            key=lambda room: (
-                (room[1][0] * ROOM_SIZE + ROOM_SIZE / 2 - player_x) ** 2
-                + (room[1][1] * ROOM_SIZE + ROOM_SIZE / 2 - player_y) ** 2
-            ),
-        )[:6]
-        rooms_to_draw.sort(key=lambda room: room[1][0] + room[1][1],reverse=True,)
-
-        for rows in self.batch_floors:
-            for batch in rows:
-                batch.draw(pixelated = True)
-                
-        self.batch_walls[self.currentRoomPosition[0]][self.currentRoomPosition[1]].draw(pixelated = True)
-
-        for rows in self.batch_objects:
-            for batch in rows:
-                batch.draw(pixelated = True)
-
-        room_x, room_y = self.currentRoomPosition
-        world_x = room_x * ROOM_SIZE + self.player.x
-        world_y = room_y * ROOM_SIZE + self.player.y
-
-        screen_x = (-world_x + world_y) * self.w / 2
-        screen_y = (world_x + world_y) * self.h / 2
-
-        draw_texture_rect(
-            self.player.texture,
-            XYWH(screen_x, screen_y - self.h / 2, 20, 39),
-            pixelated=True,
-        )
+    def draw_main(self,x,y):
+        self.batch_floors[x][y].draw(pixelated = True)
+        self.batch_walls[x][y].draw(pixelated = True)
+        self.batch_objects[x][y].draw(pixelated = True)
 
     @staticmethod
     def on_resize(self, width, height):

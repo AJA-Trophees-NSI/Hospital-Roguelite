@@ -135,7 +135,7 @@ class Game(Window):
                         center_x = ((x+position[0]*20)-(y+position[1]*20))*20, 
                         center_y = ((x+position[0]*20)+(y+position[1]*20))*10
                         )
-                    self.batch_floors[position[1]][position[0]].append(sprite)
+                    self.batch_floors[position[0]][position[1]].append(sprite)
 
             for texture_name, (x, y) in self.rooms[room_type]["Objects"]: # OBJECTS TEXTURE
                 texture = self.tiles[texture_name]["texture"]
@@ -143,11 +143,11 @@ class Game(Window):
                 h = self.tiles[texture_name]["height"]
                 sprite = arcade.Sprite(
                     texture,
-                    scale = 1.01,
+                    scale = 1.001,
                     center_x= ((x+position[0]*20)-(y+position[1]*20))*20,
                     center_y= ((x+position[0]*20)+(y+position[1]*20))*10
                 )
-                self.batch_objects[position[1]][position[0]].append(sprite)
+                self.batch_objects[position[0]][position[1]].append(sprite)
 
             for k in range(2): # WALL TEXTURE
                 for l in range(ROOM_SIZE):
@@ -162,11 +162,18 @@ class Game(Window):
                     if l != 9 and l != 10:
                         sprite = arcade.Sprite(
                             texture,
-                            scale = 1.01,
+                            scale = 1.002,
                             center_x= ((x+position[0]*20)-(y+position[1]*20))*20, 
-                            center_y= ((x+position[0]*20)+(y+position[1]*20)+4.25)*10
+                            center_y= ((x+position[0]*20)+(y+position[1]*20)+4.3)*10
                         )
-                        self.batch_walls[position[1]][position[0]].append(sprite)
+                        self.batch_walls[position[0]][position[1]].append(sprite)
+
+        self.player_sprite = arcade.Sprite(self.player.texture)
+        self.player_sprite.width = 20
+        self.player_sprite.height = 39
+        self._sync_player_sprite()
+        room_x, room_y = self.currentRoomPosition
+        self.batch_objects[room_y][room_x].append(self.player_sprite)
 
         self.camera = arcade.Camera2D()
         world_x = self.currentRoomPosition[0] * ROOM_SIZE + self.player.x
@@ -209,6 +216,7 @@ class Game(Window):
         
         self.player.move(dx, dy, delta_time)
         self._try_room_transition(dx, dy)
+        self._sync_player_sprite()
 
         room_x, room_y = self.currentRoomPosition
         world_x = room_x * ROOM_SIZE + self.player.x
@@ -225,6 +233,13 @@ class Game(Window):
             current_y + (target_y - current_y) * smoothing,
         )
 
+    def _sync_player_sprite(self):
+        room_x, room_y = self.currentRoomPosition
+        world_x = room_x * ROOM_SIZE + self.player.x
+        world_y = room_y * ROOM_SIZE + self.player.y
+
+        self.player_sprite.center_x = (-world_x + world_y) * self.w / 2
+        self.player_sprite.center_y = (world_x + world_y) * self.h / 2 - self.h / 2
 
         # Enemies
         # for enemy in self.Enemies:
@@ -274,6 +289,8 @@ class Game(Window):
             if not self._room_exists(destination):
                 return
 
+            self.batch_objects[room_y][room_x].remove(self.player_sprite)
+            self.batch_objects[destination[1]][destination[0]].append(self.player_sprite)
             self.currentRoomPosition = destination
 
             entry_position = 0 if sign > 0 else ROOM_SIZE
@@ -287,7 +304,6 @@ class Game(Window):
 
     def on_resize(self, width, height):
         Rendering.on_resize(self, width, height)
-
 
 
 if __name__ == "__main__":
