@@ -71,7 +71,7 @@ class Game(Window):
         sheet = load_spritesheet("pixilart/SpriteSheetV1.03.png")
         self.w = 40
         self.h = 20
-        self.batch_walls = {}
+        self.batch_walls = [[arcade.SpriteList() for x in range(7)] for y in range(7)]
         self.batch_floors = [[arcade.SpriteList() for x in range(7)] for y in range(7)]
         self.tiles = {
             "ft1": {
@@ -157,7 +157,7 @@ class Game(Window):
                         center_x = ((x+position[0]*20)-(y+position[1]*20))*20, 
                         center_y = ((x+position[0]*20)+(y+position[1]*20))*10
                         )
-                    self.batch_floors[position[0]][position[1]].append(sprite)
+                    self.batch_floors[position[1]][position[0]].append(sprite)
 
             for texture_name, (x, y) in self.rooms[room_type]["Objects"]: # OBJECTS TEXTURE
                 texture = self.tiles[texture_name]["texture"]
@@ -170,13 +170,19 @@ class Game(Window):
                     if k == 0:
                         x = 19.5
                         y = l
-                        texture = self.tiles[self.rooms[room_type]["WallTile"]+"d"]["texture"][randint(0, 1)]
+                        texture = self.tiles[self.rooms[room_type]["WallTile"]+"l"]["texture"][randint(0, 1)]
                     else:
                         y = 19.5
                         x = l
-                        texture = self.tiles[self.rooms[room_type]["WallTile"]+"l"]["texture"][randint(0, 1)]
+                        texture = self.tiles[self.rooms[room_type]["WallTile"]+"d"]["texture"][randint(0, 1)]
                     if l != 9 and l != 10:
-                        room_tiles.append([texture, (x+2.15, y+2.15), (20, 95)])
+                        sprite = arcade.Sprite(
+                            texture,
+                            scale = 1.01,
+                            center_x= ((x+position[0]*20)-(y+position[1]*20))*20, 
+                            center_y= ((x+position[0]*20)+(y+position[1]*20)+4.25)*10
+                        )
+                        self.batch_walls[position[1]][position[0]].append(sprite)
 
             room_tiles.sort(
                 key=lambda tile: (tile[1][0] + tile[1][1]) / 2,
