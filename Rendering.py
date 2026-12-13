@@ -20,7 +20,6 @@ class Rendering():
     def on_draw(self):
         self.clear()
         self.camera.use()
-        print(self.currentRoomPosition[1],self.currentRoomPosition[0])
         if (self.currentRoomPosition[1])<6 and self.rooms_visited[self.currentRoomPosition[1]+1][self.currentRoomPosition[0]] == 1:
             Rendering.draw_room(self, self.currentRoomPosition[1]+1,self.currentRoomPosition[0])
         if (self.currentRoomPosition[0])<6 and self.rooms_visited[self.currentRoomPosition[1]][self.currentRoomPosition[0]+1] == 1:
@@ -38,6 +37,7 @@ class Rendering():
     def draw_main(self,x,y):
         self.batch_floors[x][y].draw(pixelated = True)
         self.batch_walls[x][y].draw(pixelated = True)
+        self.batch_objects[x][y].sort(key=lambda sprite: sprite.center_y, reverse=True)
         self.batch_objects[x][y].draw(pixelated = True)
 
     @staticmethod
