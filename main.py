@@ -116,9 +116,6 @@ class Game(Window):
         self.moveUp = False
         self.moveDown = False
 
-        self.Enemies = []
-        self.Enemies.append(Enemy())
-
         self.map = Map()
         self.map.buildLevel()
         self.currentRoomPosition = (3, 3)
@@ -176,6 +173,18 @@ class Game(Window):
         self._sync_player_sprite()
         room_x, room_y = self.currentRoomPosition
         self.batch_objects[room_y][room_x].append(self.player_sprite)
+
+        
+        for x in range(7):
+            for y in range(7):
+                enemy = arcade.Sprite(
+                    load_texture("pixilart/tempEnemy.png"),
+                    scale = 1.2,
+                    center_x = ((x*20)-(y*20))*20 + randint(0,19),
+                    center_y = ((x*20)+(y*20)+4.3)*10 + randint(0,19)
+                )
+                
+                self.batch_objects[x][y].append(enemy)
 
         self.camera = arcade.Camera2D()
         world_x = self.currentRoomPosition[0] * ROOM_SIZE + self.player.x
@@ -235,6 +244,12 @@ class Game(Window):
             current_y + (target_y - current_y) * smoothing,
         )
 
+        # Enemies
+        # for enemy in self.Enemies:
+        #     dx = 1
+        #     dy = 1
+        #     enemy.move(dx, dy, delta_time)
+
     def _sync_player_sprite(self):
         room_x, room_y = self.currentRoomPosition
         world_x = room_x * ROOM_SIZE + self.player.x
@@ -242,12 +257,6 @@ class Game(Window):
 
         self.player_sprite.center_x = (-world_x + world_y) * self.w / 2
         self.player_sprite.center_y = (world_x + world_y) * self.h / 2 - self.h / 2 + 20
-
-        # Enemies
-        # for enemy in self.Enemies:
-        #     dx = 1
-        #     dy = 1
-        #     enemy.move(dx, dy, delta_time)
 
     def _room_exists(self, position):
         return any(
