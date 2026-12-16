@@ -114,3 +114,15 @@ class Enemy:
     def move(self, dx, dy, delta_time):
         self.x = max(0.5, min(ROOM_SIZE, self.x + dx * self.speed * delta_time))
         self.y = max(0.5, min(ROOM_SIZE, self.y + dy * self.speed * delta_time))
+
+    @staticmethod
+    def createEnemy(x, y):
+        X = randint(0,19)
+        Y = randint(0,19)
+        enemy = arcade.Sprite(
+            load_texture("pixilart/tempEnemy.png"),
+            scale = 1.2,
+            center_x = ((X+x*20)-(Y+y*20))*20,
+            center_y = ((X+x*20)+(Y+y*20))*10 + 20
+        )
+        return enemy
