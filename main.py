@@ -133,9 +133,9 @@ class Game(Window):
                         texture = texture.transform(FlipLeftRightTransform)
                     sprite = arcade.Sprite(
                         texture,
-                        scale = 1.01,
+                        scale = 1.001,
                         center_x = ((x+position[0]*20)-(y+position[1]*20))*20, 
-                        center_y = ((x+position[0]*20)+(y+position[1]*20))*10
+                        center_y = ((x+position[0]*20)+(y+position[1]*20))*10 + 4.5
                         )
                     self.batch_floors[position[0]][position[1]].append(sprite)
 
@@ -145,9 +145,9 @@ class Game(Window):
                 h = self.tiles[texture_name]["height"]
                 sprite = arcade.Sprite(
                     texture,
-                    scale = 1.001,
+                    scale = 1.002,
                     center_x= ((x+position[0]*20)-(y+position[1]*20))*20,
-                    center_y= ((x+position[0]*20)+(y+position[1]*20))*10
+                    center_y= ((x+position[0]*20)+(y+position[1]*20))*10 + (h-10)/2
                 )
                 self.batch_objects[position[0]][position[1]].append(sprite)
 
@@ -166,7 +166,7 @@ class Game(Window):
                             texture,
                             scale = 1.002,
                             center_x= ((x+position[0]*20)-(y+position[1]*20))*20, 
-                            center_y= ((x+position[0]*20)+(y+position[1]*20)+4.3)*10
+                            center_y= ((x+position[0]*20)+(y+position[1]*20))*10 + 47.5
                         )
                         self.batch_walls[position[0]][position[1]].append(sprite)
 
@@ -241,7 +241,7 @@ class Game(Window):
         world_y = room_y * ROOM_SIZE + self.player.y
 
         self.player_sprite.center_x = (-world_x + world_y) * self.w / 2
-        self.player_sprite.center_y = (world_x + world_y) * self.h / 2 - self.h / 2
+        self.player_sprite.center_y = (world_x + world_y) * self.h / 2 - self.h / 2 + 20
 
         # Enemies
         # for enemy in self.Enemies:
