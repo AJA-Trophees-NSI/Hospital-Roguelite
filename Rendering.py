@@ -37,7 +37,7 @@ class Rendering():
     def draw_main(self,x,y):
         self.batch_floors[x][y].draw(pixelated = True)
         self.batch_walls[x][y].draw(pixelated = True)
-        self.batch_objects[x][y].sort(key=lambda sprite: sprite.center_y, reverse=True)
+        self.batch_objects[x][y].sort(key=lambda sprite: sprite.bottom, reverse=True)
         self.batch_objects[x][y].draw(pixelated = True)
 
     @staticmethod
