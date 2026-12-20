@@ -314,6 +314,8 @@ class Game(Window):
 
             # Enemies
             if self.rooms_visited[destination[1]][destination[0]] == 0:
+                for enemy in self.Enemies:
+                    enemy.object.remove_from_sprite_lists()
                 self.Enemies = []
                 y, x = self.currentRoomPosition
                 for i in range(randint(3,8)):
