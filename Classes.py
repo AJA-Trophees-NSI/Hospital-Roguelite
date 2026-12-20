@@ -1,6 +1,6 @@
 from arcade import *
 import arcade
-from random import randint, random
+from random import randint, uniform, random
 
 # cSpell:ignore Roguelite
 
@@ -70,11 +70,27 @@ class Player:
         self.x = 10
         self.y = 10
         self.speed = 3.0
-        self.texture = load_texture("pixilart/mcFront.png")
+        self.texture = [[],[],[],[],[],[],[],[]]
+        self.textureDir = 7
+        self.texturePos = 3
+        self.textureChange = 0.10
 
     def move(self, dx, dy, delta_time):
+        if dx == 0 and dy == 0:
+            self.texturePos = 3
+            self.textureChange = 0.10
+        else:
+            self.textureChange += delta_time
+        if self.textureChange >= 0.15:
+            self.texturePos += 1
+            self.textureChange = 0
+            if self.texturePos == 4:
+                self.texturePos = 0
         self.x = max(0.5, min(ROOM_SIZE, self.x + dx * self.speed * delta_time))
         self.y = max(0.5, min(ROOM_SIZE, self.y + dy * self.speed * delta_time))
+
+    def animation(self):
+        return self.texture[self.textureDir][self.texturePos]
 
     @staticmethod
     def on_key_press(self, key, modifiers):
@@ -105,24 +121,44 @@ class Enemy:
     The enemy handling class.
     """
 
-    def __init__(self, x=15, y=10):
-        self.x = x
-        self.y = y
-        self.speed = 3.0
+    def __init__(self, room_x, room_y):
+        self.x = uniform(0,19)
+        self.y = uniform(0,19)
+        self.speed = uniform(2,2.9)
         self.texture = load_texture("pixilart/tempEnemy.png")
+        self.object = self.createEnemy(room_x, room_y)
 
-    def move(self, dx, dy, delta_time):
+    def move(self, player, delta_time):
+        dx = 0
+        dy = 0
+        if self.x < player.x+0.5 and self.y < player.y+0.5:
+            dx += 1
+            dy += 1
+        if self.x > player.x-0.5 and self.y > player.y-0.5:
+            dx -= 1
+            dy -= 1
+        if self.x < player.x+0.5 and self.y > player.y-0.5:
+            dx += 1
+            dy -= 1
+        if self.x > player.x-0.5 and self.y < player.y+0.5:
+            dx -= 1
+            dy += 1
+        if dx >= 2:
+            dx = 1.41
+        if dx <= -2:
+            dx = -1.41
+        if dy >= 2:
+            dy = 1.41
+        if dy <= -2:
+            dy = -1.41
         self.x = max(0.5, min(ROOM_SIZE, self.x + dx * self.speed * delta_time))
         self.y = max(0.5, min(ROOM_SIZE, self.y + dy * self.speed * delta_time))
 
-    @staticmethod
-    def createEnemy(x, y):
-        X = randint(0,19)
-        Y = randint(0,19)
+    def createEnemy(self, room_x, room_y):
         enemy = arcade.Sprite(
-            load_texture("pixilart/tempEnemy.png"),
+            self.texture,
             scale = 1.2,
-            center_x = ((X+x*20)-(Y+y*20))*20,
-            center_y = ((X+x*20)+(Y+y*20))*10 + 20
+            center_x = ((self.x+room_x*20)-(self.y+room_y*20))*20,
+            center_y = ((self.x+room_x*20)+(self.y+room_y*20))*10 + 20
         )
         return enemy

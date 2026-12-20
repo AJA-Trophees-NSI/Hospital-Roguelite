@@ -116,10 +116,18 @@ class Game(Window):
         self.moveUp = False
         self.moveDown = False
 
+        playerSheet = load_spritesheet("pixilart/spritesheetplayer.png")
+        for x in range(8):
+            self.player.texture[x].append(playerSheet.get_texture(LBWH(26*x, 41*0, 26, 41)))
+            self.player.texture[x].append(playerSheet.get_texture(LBWH(26*x, 41*2, 26, 41)))
+            self.player.texture[x].append(playerSheet.get_texture(LBWH(26*x, 41*1, 26, 41)))
+            self.player.texture[x].append(playerSheet.get_texture(LBWH(26*x, 41*2, 26, 41)))
+
+        self.Enemies = []
+
         self.map = Map()
         self.map.buildLevel()
         self.currentRoomPosition = (3, 3)
-        self.previousFrameRoom = None
         self.rooms_visited[3][3] = 1
 
         for room_type, position in self.map.levelMap:
@@ -168,10 +176,10 @@ class Game(Window):
                         )
                         self.batch_walls[position[0]][position[1]].append(sprite)
 
-        self.player_sprite = arcade.Sprite(self.player.texture)
-        self.player_sprite.width = 20
-        self.player_sprite.height = 39
-        self._sync_player_sprite()
+        self.player_sprite = arcade.Sprite(self.player.animation())
+        self.player_sprite.width = 26
+        self.player_sprite.height = 41
+        self._sync_sprite(self.player_sprite, self.player.x, self.player.y)
         room_x, room_y = self.currentRoomPosition
         self.batch_objects[room_y][room_x].append(self.player_sprite)
 
@@ -207,16 +215,33 @@ class Game(Window):
             dy += 1
         if dx >= 2:
             dx = 1.41
+            self.player.textureDir = 2
         if dx <= -2:
             dx = -1.41
+            self.player.textureDir = 6
         if dy >= 2:
             dy = 1.41
+            self.player.textureDir = 4
         if dy <= -2:
             dy = -1.41
-        
+            self.player.textureDir = 0
+        if dx == 1 and dy == 1:
+            self.player.textureDir = 3
+        if dx == -1 and dy == -1:
+            self.player.textureDir = 7
+        if dx == 1 and dy == -1:
+            self.player.textureDir = 1
+        if dx == -1 and dy == 1:
+            self.player.textureDir = 5
+
+        self.player_sprite.texture = self.player.animation()
         self.player.move(dx, dy, delta_time)
         self._try_room_transition(dx, dy)
-        self._sync_player_sprite()
+        self._sync_sprite(self.player_sprite, self.player.x, self.player.y)
+
+        for enemy in self.Enemies:
+            enemy.move(self.player, delta_time)
+            self._sync_sprite(enemy.object, enemy.x, enemy.y)
 
         room_x, room_y = self.currentRoomPosition
         world_x = room_x * ROOM_SIZE + self.player.x
@@ -233,21 +258,13 @@ class Game(Window):
             current_y + (target_y - current_y) * smoothing,
         )
 
-        # Enemies
-        if self.previousFrameRoom != self.currentRoomPosition:
-            y, x = self.currentRoomPosition
-            for i in range(randint(3,8)):
-                enemy = Enemy.createEnemy(x,y)
-                self.batch_objects[x][y].append(enemy)
-        self.previousFrameRoom = self.currentRoomPosition
-
-    def _sync_player_sprite(self):
+    def _sync_sprite(self, sprite, x, y):
         room_x, room_y = self.currentRoomPosition
-        world_x = room_x * ROOM_SIZE + self.player.x
-        world_y = room_y * ROOM_SIZE + self.player.y
+        world_x = room_x * ROOM_SIZE + x
+        world_y = room_y * ROOM_SIZE + y
 
-        self.player_sprite.center_x = (-world_x + world_y) * self.w / 2
-        self.player_sprite.center_y = (world_x + world_y) * self.h / 2 - self.h / 2 + 20
+        sprite.center_x = (-world_x + world_y) * self.w / 2
+        sprite.center_y = (world_x + world_y) * self.h / 2 - self.h / 2 + 20
 
     def _room_exists(self, position):
         return any(
@@ -294,6 +311,15 @@ class Game(Window):
             self.batch_objects[room_y][room_x].remove(self.player_sprite)
             self.batch_objects[destination[1]][destination[0]].append(self.player_sprite)
             self.currentRoomPosition = destination
+
+            # Enemies
+            if self.rooms_visited[destination[1]][destination[0]] == 0:
+                self.Enemies = []
+                y, x = self.currentRoomPosition
+                for i in range(randint(3,8)):
+                    self.Enemies.append(Enemy(x,y))
+                    self.batch_objects[x][y].append(self.Enemies[i].object)
+
             self.rooms_visited[destination[1]][destination[0]]=1
 
             entry_position = 0 if sign > 0 else ROOM_SIZE
